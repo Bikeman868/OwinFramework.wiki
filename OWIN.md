@@ -32,13 +32,7 @@ When writing middleware components using the Microsoft OWIN assembly the standar
 
       private Task Invoke(IOwinContext context, Func<Task> next)
       {
-        // Before pipeline chaining behaviour here
-
-        var task = next();
-
-        // After pipeline chaining behaviour here
-
-        return task;
+        return next();
       }
     }
 ````
@@ -98,13 +92,20 @@ These changes allow middleware to be named and have dependencies on other middle
 
 The code that the application developer writes to configure the OWIN pipeline changes to a fluid syntax like this:
 ````
-            builder.Register(new NotFoundError())
-                .As("staticFilesNotFoundError")
-                .RunOnRoute("staticFiles")
-                .ConfigureWith(configuration, "/owin/notFound/staticFiles");
+    public void Configuration(IAppBuilder app)
+    {
+      var builder = new Builder();
 
-            builder.Register(new FormsIdentification())
-                .As("loginId")
-                .ConfigureWith(configuration, "/owin/auth/forms")
-                .RunOnRoute("secure");
+      builder.Register(new NotFoundError())
+        .As("staticFilesNotFoundError")
+        .RunAfter("loginId")
+        .ConfigureWith(configuration, "/owin/notFound/staticFiles");
+
+      builder.Register(new FormsIdentification())
+        .As("loginId")
+        .ConfigureWith(configuration, "/owin/auth/forms")
+        .RunOnRoute("secure");
+
+      app.Use(builder);
+    }
 ````
