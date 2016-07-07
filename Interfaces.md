@@ -19,7 +19,7 @@ The [[OWIN Framework]] interfaces are versioned. The versioning scheme has these
 | [[IConfiguration]]   | Defines the mechanism for configuring [[middleware]] |
 | [[IDependency]]      | Encapsulates a dependency between two [[middleware]] components |
 | [[IMiddleware]]      | A non-generic base interface for `IMiddleware<T>` used to define collections |
-| [[IMiddleware<T>]]   | All [[middleware]] must implement this interface |
+| IMiddleware<T>   | All [[middleware]] must implement this interface |
 | [[IUpstreamCommunicator<T>]] | Middleware implements this when they provide [[upstream communication]] |
 | [[IRoute]]           | Routing components implement `IMiddleware<IRoute>` |
 | [[IRouter]]          | Inherits `IMiddleware<IRoute>` and adds methods for creating and enumerating routes |
