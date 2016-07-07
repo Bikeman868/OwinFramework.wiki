@@ -10,3 +10,6 @@ Unlike Katana there is no giant ecosystem that you need to study for weeks
 before you can integrate with it. With this framework you can get going on
 your middleware project right away, just install one NuGet package, spend
 half an hour reading some documentation and example code, then get cracking.
+
+## Check out these useful pages
+[[Package Repository]]
