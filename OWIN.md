@@ -39,11 +39,13 @@ When writing middleware components using the Microsoft OWIN assembly the standar
 
 The middleware developer should also provide a `Use` extension for `IAppBuilder` that adds their middleware into the pipeline. This extension method typically looks like this:
 ````
-        public static IAppBuilder UseBuilder(this IAppBuilder appBuilder, MyMiddleware myMiddleware)
-        {
-            myMiddleware.Build(appBuilder);
-            return appBuilder;
-        }
+    public static IAppBuilder UseBuilder(
+      this IAppBuilder appBuilder, 
+      MyMiddleware myMiddleware)
+    {
+      myMiddleware.Build(appBuilder);
+      return appBuilder;
+    }
 ````
 
 This allows the application developer to write code like this:
