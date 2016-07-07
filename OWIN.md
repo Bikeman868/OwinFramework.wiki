@@ -17,7 +17,7 @@ The OWIN assembly defines one interface called `IAppBuilder` that looks like thi
 
 ## Microsoft OWIN
 
-The `Microsoft.Owin.dll` assembly builds on `Owin.dll` by wrapping`IAppBuilder.Properties` in `IOwinContext` and defining the application as having a pipeline of [[middleware]] components chained through `Func<Task>` references.
+The `Microsoft.Owin.dll` assembly is layered on top of `Owin.dll. It wraps `IAppBuilder.Properties` in `IOwinContext` and defines the application as having a pipeline of [[middleware]] components chained through `Func<Task>` references.
 
 The Microsoft OWIN package also contains an `AppBuilder` class which is a concrete implementation of `IAppBuilder` and defines a set of `Use` extension methods for `IAppBuilder` that add middleware into a chain.
 
@@ -40,8 +40,8 @@ When writing middleware components using the Microsoft OWIN assembly the standar
 The middleware developer should also provide a `Use` extension for `IAppBuilder` that adds their middleware into the pipeline. This extension method typically looks like this:
 ````
     public static IAppBuilder UseBuilder(
-      this IAppBuilder appBuilder, 
-      MyMiddleware myMiddleware)
+        this IAppBuilder appBuilder, 
+        MyMiddleware myMiddleware)
     {
       myMiddleware.Build(appBuilder);
       return appBuilder;
