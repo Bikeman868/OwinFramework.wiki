@@ -4,7 +4,7 @@ If you have open source code that implements the OWIN Framework interfaces pleas
 
 | NuGet Package ID                                 | Status    | Frameworks | Brief description |
 |--------------------------------------------------|-----------|------------|-------------------|
-| `Owin.Framework.ConfigurationManager`            | Released  | 4.0, 4.5   | Implements `[[IConfiguration]]` using the .Net `ConfigurationManager` class. This allows you to configure the OWIN Framework in the web.config file |
+| `Owin.Framework.ConfigurationManager`            | Released  | 4.0, 4.5   | Implements [[`IConfiguration`]] using the .Net `ConfigurationManager` class. This allows you to configure the OWIN Framework in the web.config file |
 | `Owin.Framework.Urchin`                          | Released  | 4.0, 4.5   | Implements `IConfiguration` using the Urchin centralized enterprise configuration management system |
 | `Owin.Framework.AnalysisReporter`                | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, `IConfigurable` and `ISelfDocumenting`. Enumerates all middleware in the Owin pipeline that implements `IAnalysable` and formats their stats in html, md, json, text or xml format. |
 | `Owin.Framework.DefaultDocument`                 | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, `IRoutingProcessor` and `IConfigurable`. Rewrites requests for the root of your site to a default document. |
