@@ -76,12 +76,8 @@ A minimal implementation of `IMiddleware<T>` looks like this:
     {
         public string Name { get; set; }
 
-        public IList<IDependency> Dependencies { get; private set; }
-
-        public MyMiddleware()
-        {
-            Dependencies = new List<IDependency>();
-        }
+        private readonly IList<IDependency> _dependencies = new List<IDependency>();
+        public IList<IDependency> Dependencies { get { return _dependencies; } }
 
         public Task Invoke(IOwinContext context, Func<Task> next)
         {
@@ -89,8 +85,9 @@ A minimal implementation of `IMiddleware<T>` looks like this:
         }
     }
 ````
-Notice that all we have to do is add a couple of properties and make the existing `Invoke` method public.
-These changes allow middleware to be named and have dependencies on other middleware. For example an implementation of [[identification]] might have a dependency on [[session]].
+Notice that to change existing middleware to be compatible with the [[OWIN Framework]] all we have to do is add a couple of properties and make the existing `Invoke` method public. These changes allow middleware to be named and have dependencies on other middleware. For example an implementation of [[identification]] might have a dependency on [[session]].
+
+If you are starting from scratch, you can copy the code above and use it as a starting point for any new [[middleware]] that you write.
 
 The code that the application developer writes to configure the OWIN pipeline changes to a fluid syntax like this:
 ````
