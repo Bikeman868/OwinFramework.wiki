@@ -1,0 +1,110 @@
+OWIN provides a set of standards for writing web applications that allow code from different authors to work together. These standards have the following layers:
+
+## OWIN
+The `Owin.dll` assembly is distributed as a NuGet package and defines an interface between the web server and the web application. This allows any web hosting implementation to work with any application, so that you can host your web application on IIS, Apache, as a stand-alone Windows Service or even in a console application.
+
+The OWIN assembly defines one interface called `IAppBuilder` that looks like this:
+````
+    public interface IAppBuilder
+    {
+        IDictionary<string, object> Properties { get; }
+
+        object Build(Type returnType);
+        IAppBuilder New();
+        IAppBuilder Use(object middleware, params object[] args);
+    }
+````
+
+## Microsoft OWIN
+
+The `Microsoft.Owin.dll` assembly builds on `Owin.dll` by wrapping`IAppBuilder.Properties` in `IOwinContext` and defining the application as having a pipeline of [[middleware]] components chained through `Func<Task>` references.
+
+The Microsoft OWIN package also contains an `AppBuilder` class which is a concrete implementation of `IAppBuilder` and defines a set of `Use` extension methods for `IAppBuilder` that add middleware into a chain.
+
+When writing middleware components using the Microsoft OWIN assembly the standard implementation pattern is to write a class with a public `Build` method and  private `Invoke` method like this:
+````
+    public class MyMiddleware
+    {
+      public void Build(IAppBuilder app)
+      {
+        app.Use(Invoke);
+      }
+
+      private Task Invoke(IOwinContext context, Func<Task> next)
+      {
+        // Before pipeline chaining behaviour here
+
+        var task = next();
+
+        // After pipeline chaining behaviour here
+
+        return task;
+      }
+    }
+````
+
+The middleware developer should also provide a `Use` extension for `IAppBuilder` that adds their middleware into the pipeline. This extension method typically looks like this:
+````
+        public static IAppBuilder UseBuilder(this IAppBuilder appBuilder, MyMiddleware myMiddleware)
+        {
+            myMiddleware.Build(appBuilder);
+            return appBuilder;
+        }
+````
+
+This allows the application developer to write code like this:
+````
+    public void Configuration(IAppBuilder app)
+    {
+      app.Use(new Middleware1());
+      app.Use(new Middleware2());
+      app.Use(new Middleware3());
+      app.Use(new Middleware4());
+    }
+````
+This works because each middleware defines a `Use` extension to the `IAppBuilder` interface.
+
+## OWIN Framework
+
+This `OwinFramework.dll` package builds on the Microsoft OWIN package by adding standardization for common middleware functionality like [[identification]], [[authorization]], [[session]] etc. This standardization provides the following benefits:
+* Application developers can seamlessly swap out any implementation of a particular type of middleware for any other implementation without breaking their [[OWIN pipeline]].
+* Middleware developers can focus on doing a really good implementation of one piece of middleware and assume that other contributors will provide the other pieces needed to build a complete application.
+
+This [[OWIN Framework]] also provides a [[routing]] mechanism, middleware [[dependency resolution]] and a flexible standardized way of [[configuring middleware components]].
+
+To take an existing [[middleware]] and make it work with the OWIN Framework the middleware developer needs to implement `IMiddleware<T>` where `T` defines if this is [[identification]], [[authorization]], [[session]] or whatever middleware. For generic middleware or application specific middleware `T` can be `object`.
+
+A minimal implementation of `IMiddleware<T>` looks like this:
+````
+    public class MyMiddleware: IMiddleware<object>
+    {
+        public string Name { get; set; }
+
+        public IList<IDependency> Dependencies { get; private set; }
+
+        public MyMiddleware()
+        {
+            Dependencies = new List<IDependency>();
+        }
+
+        public Task Invoke(IOwinContext context, Func<Task> next)
+        {
+            return next();
+        }
+
+````
+Notice that all we have to do is add a couple of properties and make the existing `Invoke` method public.
+These changes allow middleware to be named and have dependencies on other middleware. For example an implementation of [[identification]] might have a dependency on [[session]].
+
+The code that the application developer writes to configure the OWIN pipeline changes to a fluid syntax like this:
+````
+            builder.Register(new NotFoundError())
+                .As("staticFilesNotFoundError")
+                .RunOnRoute("staticFiles")
+                .ConfigureWith(configuration, "/owin/notFound/staticFiles");
+
+            builder.Register(new FormsIdentification())
+                .As("loginId")
+                .ConfigureWith(configuration, "/owin/auth/forms")
+                .RunOnRoute("secure");
+````
