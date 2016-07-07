@@ -1,5 +1,3 @@
-# OWIN Framework
-
 The OWIN Framework is a NuGet package that [[middleware]] authors can add to their project to allow application developers to pick and choose [[middleware]] implementations for their application, and that application authors can add to their application to provide an easy way to integrate and configure [[middleware]] from multiple authors.
 
 The OWIN Framework also provides a mechanism for defining [[dependencies]] between [[middleware]] and a [[pipeline builder]] that will resolve those dependencies and build an [[OWIN pipeline]] where all [[dependencies]] are satisfied.
