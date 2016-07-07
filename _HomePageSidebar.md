@@ -1,2 +1,2 @@
 ### Important Pages
-[[Package Registry]]
+[[Package Directory]]
