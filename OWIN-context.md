@@ -1,0 +1,1 @@
+The OWIN specification defines an `IDictionary<string, object>` that is passed from one [[middleware]] to the next through the [[OWIN pipeline]] to facilitate communication between [[middleware]].
