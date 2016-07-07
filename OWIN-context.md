@@ -1,1 +1,1 @@
-The OWIN specification defines an `IDictionary<string, object>` that is passed from one [[middleware]] to the next through the [[OWIN pipeline]] to facilitate communication between [[middleware]].
+The Microsoft OWIN package defines an `IOwinContext` interface that is passed through the [[middleware pipeline]]. This interface defines properties of type `IDictionary<string, object>` as well as `IRequest` and `IResponse` that allow middleware developers to handle the request and return a response.
