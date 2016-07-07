@@ -12,4 +12,4 @@ your middleware project right away, just install one NuGet package, spend
 half an hour reading some documentation and example code, then get cracking.
 
 ## Check out these useful pages
-[[Package Repository]]
+[[Package Directory]] contains a list of NuGet packages that use the OWIN Framework.
