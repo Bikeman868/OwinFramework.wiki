@@ -91,7 +91,7 @@ A minimal implementation of `IMiddleware<T>` looks like this:
         {
             return next();
         }
-
+    }
 ````
 Notice that all we have to do is add a couple of properties and make the existing `Invoke` method public.
 These changes allow middleware to be named and have dependencies on other middleware. For example an implementation of [[identification]] might have a dependency on [[session]].
