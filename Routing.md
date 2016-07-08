@@ -44,3 +44,4 @@ The [[OWIN Framework]] defines the following extension methods that extend `IMid
 2. Two [[middleware]] instances can not have the same name. Names are not case sensitive.
 3. When you use the `RunFirst()` extension method you can not use `RunLast()` or `RunOnRoute()` because this would be contradictory. You can however combine the `As()` and `RunAfter()` extensions with `RunFirst()`.
 4. You can call the `RunOnRoute()` extension multiple times for the same middleware. This will place the middleware on both routes and effectively join two or more segments of the pipeline together. You can also create more than one instance of the [[middleware]] and assign them to different routes. This is especially useful when you want different configurations for the different routes.
+5. You can call the `RunLast()` method in combination with one or more calls to `RunOnRoute()`. This will make the middleware run after all other middleware on the specified routes.
