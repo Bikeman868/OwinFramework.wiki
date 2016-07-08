@@ -12,6 +12,7 @@ going on your [[middleware]] project right away. Install one NuGet package, spen
 half an hour reading some documentation and example code, then get cracking.
 
 ## Check out these useful pages
-* [[OWIN]] layers of standardization.
-* The [[Package Directory]] contains a list of NuGet packages that use the OWIN Framework.
-* A list of the [[interfaces]] defined by the [[OWIN Framework]]
+* The layers of [[OWIN]] standardization.
+* The [[Package Directory]] contains a list of NuGet packages that integrate with the [[OWIN Framework]].
+* A list of the [[interfaces]] defined by the [[OWIN Framework]].
+* There is an [[example usage]] project in the source code that demos how to use the [[OWIN Framework]].
