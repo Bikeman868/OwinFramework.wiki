@@ -1,4 +1,4 @@
-The [[OWIN Framework]] comprises a set of interfaces and a [[pipeline builder]]. The [[pipeline builder]] knows how to resolve dependencies and create [[routes]] that split and join the [[OWIN Pipeline]] into multiple paths.
+The [[OWIN Framework]] comprises a set of interfaces and a [[pipeline builder]]. The [[pipeline builder]] knows how to resolve dependencies and use [[routing]] to split and join the [[OWIN Pipeline]] into multiple paths.
 
 If you have ideas for extending the [[OWIN Framework]] with other interfaces please contact the author. Please do
 not submit a pull request without discussing your ideas with the author first.
