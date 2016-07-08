@@ -62,7 +62,7 @@ This works because each middleware defines a `Use` extension to the `IAppBuilder
 
 ## OWIN Framework
 
-This `OwinFramework.dll` package builds on the Microsoft OWIN package by adding standardization for common middleware functionality like [[identification]], [[authorization]], [[session]] etc. This standardization provides the following benefits:
+The `OwinFramework.dll` package builds on the Microsoft OWIN package by adding standardization for common middleware functionality like [[identification]], [[authorization]], [[session]] etc. This standardization provides the following benefits:
 * Application developers can seamlessly swap out any implementation of a particular type of middleware for any other implementation without breaking their [[OWIN pipeline]].
 * Middleware developers can focus on doing a really good implementation of one piece of middleware and assume that other contributors will provide the other pieces needed to build a complete application.
 
