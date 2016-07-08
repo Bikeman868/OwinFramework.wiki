@@ -44,5 +44,5 @@ The first version of the versioned interfaces are:
 | [[ISession]]           | [[Middleware]]   | Middleware that implements `IMiddleware<ISession>` provides a [[session]] mechanism |
 | [[IUpstreamAuthorization]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamAuthorization>` provides a way for downstream [[middleware]] to control the [[authorization]] mechanism |
 | [[IUpstreamIdentification]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamIdentification>` provides a way for downstream [[middleware]] to control the [[identification]] mechanism |
-| [[IUpstreamOutputCache]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamOutputCache>` provides a way for downstream [[middleware]] to control the [[output cache]] mechanism |
+| [[IUpstreamOutputCache]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamOutputCache>` provides a way for downstream [[middleware]] to control the [[output caching]] mechanism |
 | [[IUpstreamSession]]     | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamSession>` provides a way for [[downstream middleware]] to control the [[session]] mechanism |
