@@ -2,7 +2,7 @@ The [[OWIN Framework]] comprises mostly [[interfaces]] but it also contains a [[
 
 The application developer can define routes by constructing instances of `IRouter` and adding them to the [[OWIN pipeline]]. `IRouter` is just a regular [[middleware]] class and implements `IMiddleware<IRoute>` but when it processes the request instead of simply passing control to the next [[middleware]] in the chain, it first selects a segment and pushes the request through that chain of [[middleware]] before chaining the next [[middleware]] in the segment it is on.
 
-The [[OWIN Framework]] defines an extension method for `IMiddleware<IRoute>` called `AddRoute()` that allows the application developer to add routes (segments) to the router. As well as the `AddRoute()` extension method and other extension methods can be applied to routers because they are just regular [[middleware]].
+The [[OWIN Framework]] defines an extension method for `IMiddleware<IRoute>` called `AddRoute()` that allows the application developer to add routes (segments) to the router. As well as the `AddRoute()` extension method any other extension methods can be applied to routers because they are just regular [[middleware]].
 
 When application developers call the `AddRoute()` extension method on a router they must specify the name of the route and a lambda expression that determines if a request should be routed down that segment. This is a sample of some code that configures some routes. For more examples see the [[example usage]] project in the source code.
 
