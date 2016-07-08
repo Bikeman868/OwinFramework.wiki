@@ -8,9 +8,9 @@ The `ExampleUsage` project has the following classes. These classes contain exte
 | `StartupRouting`     | How to configure a complex OWIN pipeline with routing |
 | `DoNothing`          | The minimum footprint of a [[middleware]] class       |
 | `RestServiceMapper`  | How to handle a request and return a Json response    |
-| `ReportExceptions`   | How to  chain downstream middleware and perform further processing after the downstream middleware has finished processing |
+| `ReportExceptions`   | How to  chain downstream middleware and perform further processing after the downstream middleware has executed |
 | `PrintRequest`       | How to take part in the routing phase of request processing |
 | `AllowEverythingAuthorization` | How to communicate information to downstream middleware |
-| `TemplatePageRendering` | How to write middleware that depends on other middleware and communicate upstream to the middleware that it depends on |
+| `TemplatePageRendering` | How to write middleware that has dependencies and communicate upstream to the middleware that it depends on |
 | `FormsIdentification` | How to provide both upstream and downstream communication |
-| `InProcessSession` | How to provide a way for downstream middleware to communicate back upstream |
+| `InProcessSession` | How to provide a way for downstream middleware to communicate back upstream. This is a complete working implementation of session, but is not production grade. |
