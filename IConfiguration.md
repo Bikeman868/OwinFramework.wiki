@@ -7,7 +7,35 @@ This interface is used to provide configuration data to middleware. The interfac
         T defaultValue = default(T));
 ````
 
-This is the implementation of this interface for [[Urchin]].
+Below is an example of how to use this interface:
+
+    [Serializable]
+    internal class DocumenterConfiguration
+    {
+        public string Path { get; set; }
+        public bool Enabled { get; set; }
+        public string RequiredPermission { get; set; }
+
+        public DocumenterConfiguration()
+        {
+            Path = "/owin/endpoints";
+            Enabled = true;
+        }
+    }
+
+    public class DocumenterMiddleware: IMiddleware<object>, IConfigurable
+    {
+        private IDisposable _configurationRegistration;
+        private DocumenterConfiguration _configuration = new DocumenterConfiguration();
+
+        void IConfigurable.Configure(IConfiguration configuration, string path)
+        {
+            _configurationRegistration = configuration.Register(
+                path, cfg => _configuration = cfg, new DocumenterConfiguration());
+        }
+    }
+
+Below is an example implementation of this interface. This implementation uses [[Urchin]].
 
 ````
 using System;
