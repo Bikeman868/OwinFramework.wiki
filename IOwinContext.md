@@ -1,1 +1,0 @@
-This interface is part of the OWIN standard. Please refer to [OWIN documentation](http://owin.org/) for further details.
