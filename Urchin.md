@@ -1,0 +1,1 @@
+Urchin is a centralized rules-based configuration management system. Please see the [Urchin project](https://github.com/Bikeman868/Urchin) for further details.
