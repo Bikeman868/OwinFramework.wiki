@@ -1,0 +1,1 @@
+Middleware should implement this interface if it provides an [[upstream communication]] mechanism.
