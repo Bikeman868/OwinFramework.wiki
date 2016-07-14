@@ -1,0 +1,1 @@
+You don't need to use this interface in your code. If you want to know more about it please use the source.
