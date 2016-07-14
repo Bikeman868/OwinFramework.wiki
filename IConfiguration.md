@@ -1,7 +1,10 @@
 This interface is used to provide configuration data to middleware. The interface only defines a single method with this signature:
 
 ````
-    IDisposable Register<T>(string path, Action<T> onChangeAction, T defaultValue = default(T));
+    IDisposable Register<T>(
+        string path, 
+        Action<T> onChangeAction, 
+        T defaultValue = default(T));
 ````
 
 This is the implementation of this interface for [[Urchin]].
