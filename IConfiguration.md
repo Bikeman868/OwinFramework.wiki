@@ -23,7 +23,7 @@ Below is an example of how to use this interface:
         }
     }
 
-    public class DocumenterMiddleware: IMiddleware<object>, IConfigurable
+    public class DocumenterMiddleware: IMiddleware<object>, IConfigurable, IDisposable
     {
         private IDisposable _configurationRegistration;
         private DocumenterConfiguration _configuration = new DocumenterConfiguration();
@@ -32,6 +32,11 @@ Below is an example of how to use this interface:
         {
             _configurationRegistration = configuration.Register(
                 path, cfg => _configuration = cfg, new DocumenterConfiguration());
+        }
+
+        void IDisposable.Dispose()
+        {
+            _configurationRegistration.Dispose();
         }
     }
 
