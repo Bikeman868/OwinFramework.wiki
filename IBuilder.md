@@ -23,7 +23,7 @@ This sample is from one of the projects in the [[example usage]] solution.
 
 In this very simple example we configure a Ninject IoC container then use it to obtain a concrete implementation of `IBuilder`. We then register our middleware with the builder, and finally use the builder to build our [[OWIN pipeline]].
 
-In this very simple example there is no routing, no application defined dependencies between the middleware, and all middleware runs with its default configuration. In a real application you would use the fluid [[extension methods]] to specify these things when registering each middleware.
+In this very simple example there is no routing, no application defined dependencies between the middleware, and all middleware runs with its default configuration. In a real application you would use a fluid [[extension method]] to specify these things when registering each middleware.
 
 For example to specify that `MiddlewareB` depends on `MiddlewareA` we can configure them like this:
 
