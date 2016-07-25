@@ -18,8 +18,120 @@ The `IStatistic` interface defines these properties and methods:
 
 Below is an example useage of this interface:
 ````
+        private Task RenderXml(IOwinContext context, IEnumerable<AnalysableInfo> analysisData)
+        {
+            var document = new XDocument(new XDeclaration("1.0", "utf-8", "true"));
+            var rootElement = new XElement("Analytics");
+            document.Add(rootElement);
+
+            foreach (var analysable in analysisData)
+            {
+                var middlewareElement = new XElement(
+                    "Middleware",
+                    new XAttribute("name", analysable.Name),
+                    new XAttribute("type", analysable.Type),
+                    new XElement("Description", analysable.Description)
+                );
+                rootElement.Add(middlewareElement);
+
+                var statisticsElement = new XElement("Statistics");
+                middlewareElement.Add(statisticsElement);
+
+                foreach (var statistic in analysable.Statistics)
+                {
+                    statistic.Statistic.Refresh();
+
+                    statisticsElement.Add(
+                        new XElement(
+                            "Statistic",
+                            new XAttribute("name", statistic.Name),
+                            new XElement("units", statistic.Units ?? ""),
+                            new XElement("value", statistic.Statistic.Value),
+                            new XElement("denominator", statistic.Statistic.Denominator),
+                            new XElement("formatted", statistic.Statistic.Formatted),
+                            new XElement("description", statistic.Description)));
+                }
+            }
+
+            return context.Response.WriteAsync(document.ToString(SaveOptions.None));
+        }
+
 ````
 
 Below is an example implementation of this interface:
 ````
+    public class RouteVisualizerMiddleware: IMiddleware<object>, IAnalysable
+    {
+        private volatile int _requestCount;
+
+        IList<IStatisticInformation> IAnalysable.AvailableStatistics
+        {
+            get
+            {
+                return new List<IStatisticInformation>
+                {
+                    new StatisticInformation
+                    {
+                        Id = "request.count",
+                        Name = "Total requests",
+                        Description = "The total number of requests processed by the " +
+                           "visualazer midldeware since the application was restarted",
+                    }
+                };
+            }
+        }
+
+        IStatistic IAnalysable.GetStatistic(string id)
+        {
+            switch (id)
+            {
+                case "request.count":
+                    return new RequestCountStatistic(this).Refresh();
+            }
+            return null;
+        }
+
+        private class StatisticInformation: IStatisticInformation
+        {
+            public string Id { get; set; }
+            public string Name { get; set; }
+            public string Description { get; set; }
+            public string Explanation { get; set; }
+            public string Units { get; set; }
+        }
+
+        private abstract class Statistic: IStatistic
+        {
+            public float Value { get; protected set; }
+            public float Denominator { get; protected set; }
+            public string Formatted { get; protected set; }
+
+            public abstract IStatistic Refresh();
+        }
+
+        private class RequestCountStatistic: Statistic
+        {
+            private readonly RouteVisualizerMiddleware _routeVisualizerMiddleware;
+
+            public RequestCountStatistic(RouteVisualizerMiddleware routeVisualizerMiddleware)
+            {
+                _routeVisualizerMiddleware = routeVisualizerMiddleware;
+            }
+
+            public override IStatistic Refresh()
+            {
+                Value = _routeVisualizerMiddleware._requestCount;
+                Denominator = 1;
+
+                if (Value < 2000)
+                    Formatted = Value.ToString(CultureInfo.InvariantCulture);
+                else if (Value < 2000000)
+                    Formatted = (Value / 1000f).ToString("f1", CultureInfo.InvariantCulture) + "K";
+                else
+                    Formatted = (Value / 1000000f).ToString("f1", CultureInfo.InvariantCulture) + "M";
+
+                return this;
+            }
+        }
+    }
 ````
