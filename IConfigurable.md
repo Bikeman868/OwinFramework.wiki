@@ -10,8 +10,8 @@ The `Configure()` method is defined as `void Configure(IConfiguration configurat
 
 | Parameter     | Meaning     |
 |---------------|-------------|
-| configuration | This is the configuration mechanism chosen by the application developer |
-| path          | This is the location within the configuration file where this middleware will find its configuration. The `path` parameter is a string containing `/` to identify a node in the configuration file similar to the way that `/` is used in the path part of a URL. This assumes that the configuration file has a hierarchical structure (for example XML or JSON) |
+| `configuration` | This is the configuration mechanism chosen by the application developer |
+| `path`          | This is the location within the configuration file where this middleware will find its configuration. The `path` parameter is a string containing `/` to identify a node in the configuration file similar to the way that `/` is used in the path part of a URL. This assumes that the configuration file has a hierarchical structure (for example XML or JSON) |
 
 The reason for passing a path is so that the same [[middleware]] can be included more than once in the [[OWIN pipeline]] with different configuration.
 
