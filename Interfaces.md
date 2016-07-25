@@ -31,9 +31,9 @@ The first version of the versioned interfaces are:
 
 | Interface              | Kind             | Description                                               |
 |------------------------|------------------|-----------------------------------------------------------|
-| [[IAnalysable]]        | [[Capability]]   | Indicates that the [[middleware]] generates [[analytics]] |
-| [[IConfigurable]]      | [[Capability]]   | Indicates that [[middleware]] can be configured |
-| [[ISelfDocumenting]]   | [[Capability]]   | Indicates that [[middleware]] contains documentation |
+| [[IAnalysable]]        | [[Capability]]   | Indicates that the [[middleware]] has the [[capability]] to generate [[analytics]] |
+| [[IConfigurable]]      | [[Capability]]   | Indicates that [[middleware]] has the [[capability]] to be configured |
+| [[ISelfDocumenting]]   | [[Capability]]   | Indicates that [[middleware]] has the [[capability]] to produce documentation |
 | [[IIdentityStore]]     | [[Facility]]     | A [[facility]] for storing and checking identities |
 | [[ITokenStore]]        | [[Facility]]     | A [[facility]] for generating and checking opaque tokens |
 | [[IAuthorization]]     | [[Middleware]]   | Middleware that implements `IMiddleware<IAuthorization>` provides an [[authorization]] mechanism |
