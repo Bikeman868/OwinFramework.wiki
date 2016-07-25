@@ -34,8 +34,8 @@ The first version of the versioned interfaces are:
 | [[IAnalysable]]        | [[Capability]]   | Indicates that the [[middleware]] generates [[analytics]] |
 | [[IConfigurable]]      | [[Capability]]   | Indicates that [[middleware]] can be configured |
 | [[ISelfDocumenting]]   | [[Capability]]   | Indicates that [[middleware]] contains documentation |
-| [[IIdentityStore]]     | [[Facility]]     | A facility for storing and checking identities |
-| [[ITokenStore]]        | [[Facility]]     | A facility for generating and checking opaque tokens |
+| [[IIdentityStore]]     | [[Facility]]     | A [[facility]] for storing and checking identities |
+| [[ITokenStore]]        | [[Facility]]     | A [[facility]] for generating and checking opaque tokens |
 | [[IAuthorization]]     | [[Middleware]]   | Middleware that implements `IMiddleware<IAuthorization>` provides an [[authorization]] mechanism |
 | [[IIdentification]]    | [[Middleware]]   | Middleware that implements `IMiddleware<IIdentification>` provides an [[identification]] mechanism |
 | [[IOutputCache]]       | [[Middleware]]   | Middleware that implements `IMiddleware<IOutputCache>` provides an [[output caching]] mechanism |
