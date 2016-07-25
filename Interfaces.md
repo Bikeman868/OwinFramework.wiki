@@ -5,7 +5,7 @@ not submit a pull request without discussing your ideas with the author first.
 
 The [[OWIN Framework]] interfaces are versioned. The versioning scheme has these characteristics:
 * The core interfaces that are consumed by [[middleware]] and not implemented by them are not versioned.
-* All interfaces designed to be implemented by [[middleware]] or [[facilities]] are versioned.
+* All interfaces designed to be implemented by [[middleware]] or [[facility]] are versioned.
 * Each version of an interface inherits from the previous version. If you check whether an object implements a specific version of an interface you are also checking if the object implements any higher version of that interface because these higher versions inherit from the lower versions.
 * Versions are implemented in the namespace name not in the interface name. This means that you can update your code to a newer version by just changing the `using` statement.
 * You should always implement the most recent version of the interfaces.
