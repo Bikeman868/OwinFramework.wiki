@@ -41,7 +41,7 @@ The first version of the versioned interfaces are:
 | [[IOutputCache]]       | [[Middleware]]   | Middleware that implements `IMiddleware<IOutputCache>` provides an [[output caching]] mechanism |
 | [[IPresentation]]      | [[Middleware]]   | Middleware that implements `IMiddleware<IPresentation>` provides a [[presentation]] mechanism |
 | [[ISession]]           | [[Middleware]]   | Middleware that implements `IMiddleware<ISession>` provides a [[session]] mechanism |
-| [[IUpstreamAuthorization]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamAuthorization>` provides a way for downstream [[middleware]] to control the [[authorization]] mechanism |
-| [[IUpstreamIdentification]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamIdentification>` provides a way for downstream [[middleware]] to control the [[identification]] mechanism |
-| [[IUpstreamOutputCache]] | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamOutputCache>` provides a way for downstream [[middleware]] to control the [[output caching]] mechanism |
-| [[IUpstreamSession]]     | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamSession>` provides a way for [[downstream middleware]] to control the [[session]] mechanism |
+| [[IUpstreamAuthorization]] | Upstream   | Middleware that implements `IUpstreamCommunicator<IUpstreamAuthorization>` to provide an [[upstream communication]] mechanism for downstream [[middleware]] to control the [[authorization]] middleware |
+| [[IUpstreamIdentification]] | Upstream | Middleware that implements `IUpstreamCommunicator<IUpstreamIdentification>` to provide an [[upstream communication]] mechanism for downstream [[middleware]] to control the [[identification]] mechanism |
+| [[IUpstreamOutputCache]] | Upstream   | Middleware that implements `IUpstreamCommunicator<IUpstreamOutputCache>` to provide an [[upstream communication]] mechanism for downstream [[middleware]] to control the [[output caching]] mechanism |
+| [[IUpstreamSession]]     | [[Upstream]]   | Middleware that implements `IUpstreamCommunicator<IUpstreamSession>` to provide an [[upstream communication]] mechanism for [[downstream middleware]] to control the [[session]] mechanism |
