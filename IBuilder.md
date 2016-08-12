@@ -1,4 +1,4 @@
-This is the interface to the [[pipeline builder]]. The builder takes information about the middleware you want to use in your application and the various routes you want to have through the [[OWIN pipeline]] and builds an [[OWIN pipeline]] where all middleware has its dependencies satisfied.
+This is the interface to the [[pipeline builder]]. The builder takes information about the [[middleware]] you want to use in your application and the various routes you want to have through the [[OWIN pipeline]] and builds an [[OWIN pipeline]] where all [[middleware]] has its dependencies satisfied.
 
 This sample is from one of the projects in the [[example usage]] solution.
 
@@ -21,9 +21,9 @@ This sample is from one of the projects in the [[example usage]] solution.
     }
 ````
 
-In this very simple example we configure a Ninject IoC container then use it to obtain a concrete implementation of `IBuilder`. We then register our middleware with the builder, and finally use the builder to build our [[OWIN pipeline]].
+In this very simple example we configure a Ninject IoC container then use it to obtain a concrete implementation of `IBuilder`. We then register our [[middleware]] with the builder, and finally use the builder to build our [[OWIN pipeline]].
 
-In this very simple example there is no routing, no application defined dependencies between the middleware, and all middleware runs with its default configuration. In a real application you would use a fluid [[extension method]] to specify these things when registering each middleware.
+In this very simple example there is no routing, no application defined dependencies between the [[middleware]], and all [[middleware]] runs with its default configuration. In a real application you would use a fluid [[extension method]] to specify these things when registering each [[middleware]].
 
 For example to specify that `MiddlewareB` depends on `MiddlewareA` we can configure them like this:
 
@@ -45,7 +45,7 @@ For example to specify that `MiddlewareB` depends on `MiddlewareA` we can config
     }
 ````
 
-For example to specify that `MyMiddleware` must run after the middleware that implements `IMiddleware<ISession>` we can configure it like this:
+For example to specify that `MyMiddleware` must run after the [[middleware]] that implements `IMiddleware<ISession>` we can configure it like this:
 
 ````
     builder.Register(ninject.Get<MyMiddleware>())
@@ -53,9 +53,9 @@ For example to specify that `MyMiddleware` must run after the middleware that im
         .RunAfter<ISession>();
 ````
 
-To provide a configuration for your middleware, you need a class that implements [[IConfiguration]]. There are a couple of implementations of `IConfiguration` in this solution. This interface is also very simple to implement yourself. Note that you can have multiple instances of the same middleware with different configurations, therefore you have to specify the path in the configuration hierarchy where the middleware should look for its configuration data.
+To provide a configuration for your [[middleware]], you need a class that implements [[IConfiguration]]. There are a couple of implementations of `IConfiguration` in this solution. This interface is also very simple to implement yourself. Note that you can have multiple instances of the same [[middleware]] with different configurations, therefore you have to specify the path in the configuration hierarchy where the [[middleware]] should look for its configuration data.
 
-By far the best configuration option is to use [[Urchin]]. The example below assumes that you registered an implementation of `IConfiguration` with Ninject. To register `IConfiguration` for Urchin with your IoC container you only have to install the `Owin.Framework.Urchin` Nuget package. If you do this the `packageLocator` will probe the assembly and register everything with IoC automatically.
+By far the best configuration option is to use [[Urchin]]. The example below assumes that you registered an implementation of `IConfiguration` with Ninject. To register `IConfiguration` for [[Urchin]] with your IoC container you only have to install the `Owin.Framework.Urchin` Nuget package. If you do this the `packageLocator` will probe the assembly and register everything with IoC automatically.
 
 ````
     var configuration = ninject.Get<IConfiguration>();
