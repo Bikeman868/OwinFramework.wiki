@@ -2,4 +2,4 @@
 
 This interface is part of the [[upstream communication]] mechanism that allows [[downstream middleware]] to communicate back upstream before the [[upstream middleware]] processes the request.
 
-For example [[middleware]] that serves static files probably does not need session to correctly handle requests. In this case if the static file [[middleware]] determines that the request is for a static file, it can set a flag telling the [[session]] [[middleware]] to not bother retrieving session from the session store.
+For example [[middleware]] that serves static files probably does not need session to correctly handle requests. In this case if the static file [[middleware]] determines that the request is for a static file, it can use the `IUpstreamSession`  interface to tell the [[session]] [[middleware]] to not bother retrieving session from the session store.
