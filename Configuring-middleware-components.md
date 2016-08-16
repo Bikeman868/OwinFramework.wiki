@@ -12,4 +12,4 @@ The [[OWIN Framework]] provides a simple standardization of [[middleware]] confi
 
 [[Middleware]] that can be configured can implement the optional [[IConfigurable]] interface.
 
-Application developers configure the [[middleware]] in their application by using the fluid `.ConfigureWith()` method when adding [[middleware]] to the [[pipeline builder]].
+Application developers configure the [[middleware]] in their application by using the fluid `.ConfigureWith()` method when adding [[middleware]] to the [[pipeline builder]]. The `ConfigureWith` method is passed an object that implements the [[IConfiguration]] interface. The [[OWIN Framework]] provides implementations of this interface for getting configuration data from web.config and for [[Urchin]]. This is a very simple interface that you can easily implement yourself to get configuration data from your database or any other source.
