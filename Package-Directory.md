@@ -1,4 +1,4 @@
-# OWIN Middleware Package Directory
+# OWIN Framework NuGet Package Directory
 
 If you have open source code that implements the OWIN Framework interfaces please advertise it here.
 
