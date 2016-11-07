@@ -13,4 +13,5 @@ If you have open source code that implements the OWIN Framework interfaces pleas
 | `Owin.Framework.NotFound`                        | 4.0, 4.5   | Returns a 404 (not found) response when no other middleware handled the request. |
 | [[Owin.Framework.RouteVisualizer]]                 | 4.0, 4.5   | Responds with an SVG drawing of all middleware components configured in the Owin pipeline. If these middleware implement [[ISelfDocumenting]] or [[IAnalysable]] then this information will be included on the graph. |
 | `Owin.Framework.StaticFiles`                     | 4.0, 4.5   | Responds to requests by returning the contents of files in the file system. Supports directory mapping, security and file extension restrictions. |
-| Owin.Framework.Facilities | 4.0, 4.5 | Contains default implementations of the facilities defined by the OWIN Framework |
+| `Owin.Framework.Facilities` | 4.0, 4.5 | Contains default implementations of the facilities defined by the OWIN Framework |
+| `Owin.Framework.Mocks` | 4.0, 4.5 | Contains mocks of OWIN Framework interfaces that you can use to write unit tests for your middleware |
