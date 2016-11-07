@@ -2,14 +2,15 @@
 
 If you have open source code that implements the OWIN Framework interfaces please advertise it here.
 
-| NuGet Package ID                                 | Status    | Frameworks | Brief description |
-|--------------------------------------------------|-----------|------------|-------------------|
-| `Owin.Framework.ConfigurationManager`            | Released  | 4.0, 4.5   | Implements [[IConfiguration]] using the .Net `ConfigurationManager` class. This allows you to configure the [[OWIN Framework]] in the web.config file |
-| `Owin.Framework.Urchin`                          | Released  | 4.0, 4.5   | Implements [[IConfiguration]] using the [Urchin](https://github.com/Bikeman868/Urchin) centralized enterprise configuration management system |
-| `Owin.Framework.AnalysisReporter`                | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, [[IConfigurable]] and [[ISelfDocumenting]]. Enumerates all middleware in the Owin pipeline that implements [[IAnalysable]] and formats their stats in html, md, json, text or xml format. |
-| `Owin.Framework.DefaultDocument`                 | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, [[IRoutingProcessor]] and [[IConfigurable]]. Rewrites requests for the root of your site to a default document. |
-| `Owin.Framework.Documenter`                      | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, [[IConfigurable]] and [[ISelfDocumenting]]. Enumerates all middleware in the Owin pipeline that implements [[ISelfDocumenting]] and formats an html response documenting the endpoints. |
-| `Owin.Framework.ExceptionReporter`               | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, [[IConfigurable]], [[ISelfDocumenting]] and [[IRoutingProcessor]]. Catches exceptions thrown by downstream middleware and returns an exception report. Returns templated public apology or detailed technical information. Can optionally send email. |
-| `Owin.Framework.NotFound`                        | Released  | 4.0, 4.5   | Implements `IMiddleware<object>` and [[IConfigurable]]. Returns a 404 (not found) response when no other middleware handled the request. |
-| [[Owin.Framework.RouteVisualizer]]                 | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, [[IConfigurable]], [[ISelfDocumenting]], [[IAnalysable]] and [[IRoutingProcessor]]. Responds with an SVG drawing of all middleware components configured in the Owin pipeline. If these middleware implement [[ISelfDocumenting]] or [[IAnalysable]] then this information will be included on the graph. |
-| `Owin.Framework.StaticFiles`                     | Released  | 4.0, 4.5   | Implements `IMiddleware<object>`, [[IConfigurable]], [[ISelfDocumenting]] and [[IRoutingProcessor]]. Responds to requests by returning the contents of files in the file system. Supports directory mapping, security and file extension restrictions. |
+| NuGet Package ID                                 | .Net | Brief description |
+|--------------------------------------------------|------------|-------------------|
+| `Owin.Framework.ConfigurationManager`            | 4.0, 4.5   | Implements [[IConfiguration]] using the .Net `ConfigurationManager` class. This allows you to configure the [[OWIN Framework]] in the web.config file |
+| `Owin.Framework.Urchin`                          | 4.0, 4.5   | Implements [[IConfiguration]] using the [Urchin](https://github.com/Bikeman868/Urchin) centralized enterprise configuration management system |
+| `Owin.Framework.AnalysisReporter`                | 4.0, 4.5   | Enumerates all middleware in the Owin pipeline that implements [[IAnalysable]] and formats their stats in html, md, json, text or xml format. |
+| `Owin.Framework.DefaultDocument`                 | 4.0, 4.5   | Rewrites requests for the root of your site to a default document. |
+| `Owin.Framework.Documenter`                      | 4.0, 4.5   | Enumerates all middleware in the Owin pipeline that implements [[ISelfDocumenting]] and formats an html response documenting the endpoints. |
+| `Owin.Framework.ExceptionReporter`               | 4.0, 4.5   | Catches exceptions thrown by downstream middleware and returns an exception report. Returns templated public apology or detailed technical information. Can optionally send email. |
+| `Owin.Framework.NotFound`                        | 4.0, 4.5   | Returns a 404 (not found) response when no other middleware handled the request. |
+| [[Owin.Framework.RouteVisualizer]]                 | 4.0, 4.5   | Responds with an SVG drawing of all middleware components configured in the Owin pipeline. If these middleware implement [[ISelfDocumenting]] or [[IAnalysable]] then this information will be included on the graph. |
+| `Owin.Framework.StaticFiles`                     | 4.0, 4.5   | Responds to requests by returning the contents of files in the file system. Supports directory mapping, security and file extension restrictions. |
+| Owin.Framework.Facilities | 4.0, 4.5 | Contains default implementations of the facilities defined by the OWIN Framework |
