@@ -1,7 +1,7 @@
 OWIN provides a set of standards for writing web applications that allow code from different authors to work together. These standards have the following layers:
 
 ## OWIN
-The `Owin.dll` assembly is distributed as a NuGet package and defines an interface between the web server and the web application. This allows any web hosting implementation to work with any application, so that you can host your web application on IIS, Apache, as a stand-alone Windows Service or even in a console application.
+The `Owin.dll` assembly is distributed as a NuGet package and defines an interface between the web server and the web application. This allows any web hosting implementation to work with any application, so that you can host your web application on IIS, Apache, as a stand-alone Windows Service or even in a console application. This also means that framework builders can target OWIN and the consumers of the framework can choose any hosting platform which gives the framework far greater reach.
 
 The OWIN assembly defines one interface called `IAppBuilder` that looks like this:
 ````
