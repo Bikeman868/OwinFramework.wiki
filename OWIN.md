@@ -58,7 +58,7 @@ This allows the application developer to write code like this:
         .Use(new Middleware4());
     }
 ````
-This works because each middleware defines a `Use` extension to the `IAppBuilder` interface.
+This works because each middleware defines a `Use` extension to the `IAppBuilder` interface that returns `IAppBuilder`.
 
 ## OWIN Framework
 
@@ -89,7 +89,7 @@ Notice that to change existing middleware to be compatible with the [[OWIN Frame
 
 If you are starting from scratch, you can copy the code above and use it as a starting point for any new [[middleware]] that you write.
 
-The code that the application developer writes to configure the OWIN pipeline changes to a fluid syntax like this:
+The code that the application developer writes to configure the OWIN pipeline changes to a fluent syntax like this:
 ````
     public void Configuration(IAppBuilder app)
     {
