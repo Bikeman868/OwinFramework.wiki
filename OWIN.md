@@ -85,7 +85,7 @@ A minimal implementation of `IMiddleware<T>` looks like this:
         }
     }
 ````
-Notice that to change existing middleware to be compatible with the [[OWIN Framework]] all we have to do is add a couple of properties and make the existing `Invoke` method public. These changes allow middleware to be named and have dependencies on other middleware. For example an implementation of [[identification]] might have a dependency on [[session]].
+Notice that to change existing middleware to be compatible with the [[OWIN Framework]] all we have to do is add a couple of properties and make the existing `Invoke` method public. These changes allow middleware to be named and have dependencies on other middleware. For example an implementation of [[identification]] might have a dependency on [[session]]. If you want to use existing middleware that does not support the [[OWIN Framework]] and you don't have source code then there is a [[LegacyMiddlewareWrapper]] that will allow you to use it with the [[OWIN Framework]].
 
 If you are starting from scratch, you can copy the code above and use it as a starting point for any new [[middleware]] that you write.
 
