@@ -17,6 +17,7 @@ The OWIN assembly defines one interface called `IAppBuilder` that looks like thi
 
 The world view of OWIN can be depicted like this:
 
+````
 Host (IIS, Tomcat, etc)
    |           ^
    |           |
@@ -27,6 +28,7 @@ Host (IIS, Tomcat, etc)
    |           |
    V           |
     Application
+````
 
 OWIN sits between the hosting software and your application so that your application can run on any host without modification.
 
