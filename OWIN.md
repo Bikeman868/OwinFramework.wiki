@@ -15,6 +15,21 @@ The OWIN assembly defines one interface called `IAppBuilder` that looks like thi
     }
 ````
 
+The world view of OWIN can be depicted like this:
+
+Host (IIS, Tomcat, etc)
+   |           ^
+   |           |
+  Request    Response
+   |           |
+   V           |
+      OWIN
+   |           |
+   V           |
+    Application
+
+OWIN sits between the hosting software and your application so that your application can run on any host without modification.
+
 ## Microsoft OWIN
 
 The `Microsoft.Owin.dll` assembly is layered on top of `Owin.dll`. It wraps `IAppBuilder.Properties` in `IOwinContext` and defines the application as having a pipeline of [[middleware]] components chained through `Func<Task>` references.
