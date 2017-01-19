@@ -23,7 +23,7 @@ Host (IIS, Tomcat, etc)
    |           |
   Request    Response
    |           |
-   V           |
+   |           |
       OWIN
    |           |
    V           |
@@ -76,6 +76,29 @@ This allows the application developer to write code like this:
     }
 ````
 This works because each middleware defines a `Use` extension to the `IAppBuilder` interface that returns `IAppBuilder`.
+
+The world view of Microsoft OWIN (Katana) can be depicted like this:
+
+````
+Host (IIS, Tomcat, etc)
+   |           ^
+   |           |
+  Request    Response
+   |           |
+   |           |
+      OWIN
+   |           |
+   |           |
+     Middleware
+   |           |
+   |           |
+     Middleware
+   |           |
+   V           |
+    Application
+````
+
+Katana adds a pipeline of middleware that can examine the request and response and modify them. The middleware can also choose to not call the next middleware and produce the response itself.
 
 ## OWIN Framework
 
