@@ -13,7 +13,9 @@ If you have open source code that implements the OWIN Framework interfaces pleas
 | `Owin.Framework.NotFound`                        | 4.0, 4.5   | Returns a 404 (not found) response when no other middleware handled the request. |
 | `Owin.Framework.RouteVisualizer`                 | 4.0, 4.5   | Responds with an SVG drawing of all middleware components configured in the Owin pipeline. If these middleware implement [[ISelfDocumenting]] or [[IAnalysable]] then this information will be included on the drawing. |
 | `Owin.Framework.StaticFiles`                     | 4.0, 4.5   | Responds to requests by returning the contents of files in the file system. Supports directory mapping, security and file extension restrictions. |
-| `Owin.Framework.Facilities` | 4.0, 4.5 | Contains default implementations of the facilities defined by the OWIN Framework |
+| `Owin.Framework.Facilities.Cache.Local` | 4.0, 4.5 | An implementation of the [[ICache]] facility that caches in process memory. |
+| `Owin.Framework.Facilities.IdentityStore.Prius` | 4.0, 4.5 | An implementation of the [[IIdentityStore]] facility that persists user account and login information using the Prius ORM. |
+| `Owin.Framework.Facilities.TokenStore.Cache` | 4.0, 4.5 | An implementation of the [[ITokenStore]] facility that persists tokens using the [[ICache]] facility. |
 | `Owin.Framework.Mocks` | 4.0, 4.5 | Contains mocks of OWIN Framework interfaces that you can use to write unit tests for your middleware |
 | `Owin.Framework.FormIdentification` | 4.0, 4.5 | Allows users of your to create accounts, log in and out, reset password etc by POSTing forms. Implements [[IIdentification]] and depends on [[IIdentityStore]]. |
 | `Owin.Framework.Dart` | 4.0, 4.5 | Detects if the user agent has native support for the Dart programming language and serves either Dart code or compiled JavaScript as needed. |
