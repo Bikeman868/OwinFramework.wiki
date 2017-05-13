@@ -16,3 +16,7 @@ If you have open source code that implements the OWIN Framework interfaces pleas
 | `Owin.Framework.Facilities` | 4.0, 4.5 | Contains default implementations of the facilities defined by the OWIN Framework |
 | `Owin.Framework.Mocks` | 4.0, 4.5 | Contains mocks of OWIN Framework interfaces that you can use to write unit tests for your middleware |
 | `Owin.Framework.FormIdentification` | 4.0, 4.5 | Allows users of your to create accounts, log in and out, reset password etc by POSTing forms. Implements [[IIdentification]] and depends on [[IIdentityStore]]. |
+| `Owin.Framework.Dart` | 4.0, 4.5 | Detects if the user agent has native support for the Dart programming language and serves either Dart code or compiled JavaScript as needed. |
+| `Owin.Framework.Less` | 4.0, 4.5 | Serves requests for CSS files by compiling and caching LESS files on the fly. |
+| `Owin.Framework.OutputCache` | 4.0, 4.5 | Receives hints from downstream middleware about the volatility of generated output, and uses rules based configuration to decide what to cache and for how long. |
+| `Owin.Framework.Session` | 4.0, 4.5 | Contains a few alternate implementations of [[ISession]] that your application can choose from. |
