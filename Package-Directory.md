@@ -42,8 +42,16 @@ If you have open source code that implements the OWIN Framework interfaces pleas
 | `Owin.Framework.Less` | 4.0, 4.5 | Serves requests for CSS files by compiling and caching LESS files on the fly. |
 | `Owin.Framework.OutputCache` | 4.0, 4.5 | Receives hints from downstream middleware about the volatility of generated output, and uses rules based configuration to decide what to cache and for how long. |
 
-## Webservices
-
-
 ## User interface rendering
 
+| NuGet Package ID                                 | .Net | Brief description |
+|--------------------------------------------------|------------|-------------------|
+| `Owin.Framework.Pages.Core`                 | 4.0, 4.5   | Contract definitions for the packages that render Html. |
+| `Owin.Framework.Pages.Framework`                        | 4.0, 4.5   | Default implementation of the contracts in `Owin.Framework.Pages.Core`. |
+| `Owin.Framework.Pages.Html`                     | 4.0, 4.5   | Allows you to build a website with pages of Html content. |
+| `Owin.Framework.Pages.Restful` | 4.0, 4.5 | Allows you to add REST endpoints to a website. |
+| `Owin.Framework.Pages.DebugMiddleware` | 4.0, 4.5 | Allows you to add debug=xxx to your website page URLs to see diagnostic information about page construction and data binding. |
+
+## Webservices
+
+You can build web services and microservices using the `Owin.Framework.Pages.Restful` package. It depends on `Owin.Framework.Pages.Core` but does not depend on `Owin.Framework.Pages.Html` so that you can keep your microservice lightweight.
